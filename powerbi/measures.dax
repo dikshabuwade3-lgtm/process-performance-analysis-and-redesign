@@ -1,0 +1,98 @@
+// Measures for the loan process report. Create them in the applications table.
+
+// Outcomes. Cancelled and refused stay separate: a refusal is a credit decision by the bank.
+
+Applications = COUNTROWS ( applications )
+
+Loans went ahead = CALCULATE ( [Applications], applications[outcome] = "Went ahead" )
+
+Went ahead % = DIVIDE ( [Loans went ahead], [Applications] )
+
+Cancelled = CALCULATE ( [Applications], applications[outcome] = "Cancelled" )
+
+Cancelled % = DIVIDE ( [Cancelled], [Applications] )
+
+Refused by the bank = CALCULATE ( [Applications], applications[outcome] = "Refused by bank" )
+
+Refused by the bank % = DIVIDE ( [Refused by the bank], [Applications] )
+
+Cancelled after offer with no documents =
+CALCULATE (
+    [Applications],
+    applications[outcome] = "Cancelled",
+    applications[offer_sent] = 1,
+    applications[documents_returned] = 0
+)
+
+// Documents
+
+// Counts applications with at least one offer sent, not single offers.
+Offers sent = SUM ( applications[offer_sent] )
+
+Documents returned = SUM ( applications[documents_returned] )
+
+Document return % = DIVIDE ( [Documents returned], [Offers sent] )
+
+Files never flagged incomplete % =
+DIVIDE (
+    CALCULATE (
+        [Applications],
+        applications[documents_returned] = 1,
+        applications[incomplete_count] = 0
+    ),
+    [Documents returned]
+)
+
+// Time. Show the median next to each average. Medians of the stages do not add up to the total.
+
+Average days to loan =
+CALCULATE ( AVERAGE ( applications[days_total] ), applications[outcome] = "Went ahead" )
+
+Median days to loan =
+CALCULATE ( MEDIAN ( applications[days_total] ), applications[outcome] = "Went ahead" )
+
+Average days per loan by stage =
+DIVIDE (
+    CALCULATE ( SUM ( stage_times[days] ), applications[outcome] = "Went ahead" ),
+    [Loans went ahead]
+)
+
+// A loan that skips a stage counts as 0 days, so + 0 replaces the blank.
+Median days per loan by stage =
+MEDIANX (
+    FILTER ( applications, applications[outcome] = "Went ahead" ),
+    CALCULATE ( SUM ( stage_times[days] ) ) + 0
+)
+
+// Upper limit: documents may have waited at the bank before the first check.
+Average days waiting for customer (upper limit) =
+CALCULATE ( [Average days per loan by stage], stage_times[waiting_for] = "Customer" )
+
+Median days waiting for customer (upper limit) =
+CALCULATE ( [Median days per loan by stage], stage_times[waiting_for] = "Customer" )
+
+// Staff time and value
+
+Staff hours = DIVIDE ( SUM ( applications[staff_minutes] ), 60 )
+
+Average staff minutes per application = AVERAGE ( applications[staff_minutes] )
+
+Median staff minutes per application = MEDIAN ( applications[staff_minutes] )
+
+Amount lent EUR = CALCULATE ( SUM ( offers[offered_amount] ), offers[is_accepted] = 1 )
+
+// Calculated column in the applications table. Create it with Modeling > New column.
+last_stage =
+IF (
+    applications[documents_returned] = 1,
+    "Documents returned",
+    IF ( applications[offer_sent] = 1, "Offer, no documents", "Before an offer" )
+)
+
+// Calendar table. Create it with Modeling > New table.
+Calendar =
+ADDCOLUMNS (
+    CALENDAR ( DATE ( 2016, 1, 1 ), DATE ( 2016, 12, 31 ) ),
+    "Month", FORMAT ( [Date], "mmm" ),
+    "Month number", MONTH ( [Date] )
+)

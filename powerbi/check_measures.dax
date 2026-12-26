@@ -1,0 +1,29 @@
+// Compares all 22 measures with the SQL results.
+// Run it in DAX query view. Expected values are rounded.
+
+EVALUATE
+UNION (
+    ROW ( "No", 1, "Measure", "Applications", "Result", [Applications], "Expected", 31509 ),
+    ROW ( "No", 2, "Measure", "Loans went ahead", "Result", [Loans went ahead], "Expected", 17228 ),
+    ROW ( "No", 3, "Measure", "Went ahead %", "Result", [Went ahead %], "Expected", 0.547 ),
+    ROW ( "No", 4, "Measure", "Cancelled", "Result", [Cancelled], "Expected", 10431 ),
+    ROW ( "No", 5, "Measure", "Cancelled %", "Result", [Cancelled %], "Expected", 0.331 ),
+    ROW ( "No", 6, "Measure", "Refused by the bank", "Result", [Refused by the bank], "Expected", 3752 ),
+    ROW ( "No", 7, "Measure", "Refused by the bank %", "Result", [Refused by the bank %], "Expected", 0.119 ),
+    ROW ( "No", 8, "Measure", "Cancelled after offer with no documents", "Result", [Cancelled after offer with no documents], "Expected", 9307 ),
+    ROW ( "No", 9, "Measure", "Offers sent", "Result", [Offers sent], "Expected", 31362 ),
+    ROW ( "No", 10, "Measure", "Documents returned", "Result", [Documents returned], "Expected", 21870 ),
+    ROW ( "No", 11, "Measure", "Document return %", "Result", [Document return %], "Expected", 0.697 ),
+    ROW ( "No", 12, "Measure", "Files never flagged incomplete %", "Result", [Files never flagged incomplete %], "Expected", 0.314 ),
+    ROW ( "No", 13, "Measure", "Average days to loan", "Result", [Average days to loan], "Expected", 18.1 ),
+    ROW ( "No", 14, "Measure", "Median days to loan", "Result", [Median days to loan], "Expected", 14.8 ),
+    ROW ( "No", 15, "Measure", "Average days per loan by stage", "Result", [Average days per loan by stage], "Expected", 18.1 ),
+    ROW ( "No", 16, "Measure", "Median days per loan by stage", "Result", [Median days per loan by stage], "Expected", 14.8 ),
+    ROW ( "No", 17, "Measure", "Average days waiting for customer", "Result", [Average days waiting for customer (upper limit)], "Expected", 13.8 ),
+    ROW ( "No", 18, "Measure", "Median days waiting for customer", "Result", [Median days waiting for customer (upper limit)], "Expected", 10.2 ),
+    ROW ( "No", 19, "Measure", "Staff hours", "Result", [Staff hours], "Expected", 20380 ),
+    ROW ( "No", 20, "Measure", "Average staff minutes per application", "Result", [Average staff minutes per application], "Expected", 38.8 ),
+    ROW ( "No", 21, "Measure", "Median staff minutes per application", "Result", [Median staff minutes per application], "Expected", 25.3 ),
+    ROW ( "No", 22, "Measure", "Amount lent EUR (millions)", "Result", DIVIDE ( [Amount lent EUR], 1000000 ), "Expected", 325.8 )
+)
+ORDER BY [No]

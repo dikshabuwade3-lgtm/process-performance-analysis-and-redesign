@@ -1,0 +1,15 @@
+{
+  "name": "Loan process",
+  "dataColors": ["#257DE0", "#F47230", "#002F5D", "#B4BFCB", "#008A17", "#6A4CE2"],
+  "background": "#FFFFFF",
+  "foreground": "#26323F",
+  "tableAccent": "#002F5D",
+  "good": "#008A17",
+  "neutral": "#B4BFCB",
+  "bad": "#F47230",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 13, "color": "#002F5D" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#26323F" },
+    "callout": { "fontFace": "Segoe UI Semibold", "fontSize": 28, "color": "#002F5D" }
+  }
+}

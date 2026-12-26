@@ -1,0 +1,23 @@
+measure,expected_value
+Applications,31509
+Loans went ahead,17228
+Went ahead %,54.7
+Cancelled,10431
+Cancelled %,33.1
+Refused by the bank,3752
+Refused by the bank %,11.9
+Cancelled after offer with no documents,9307
+Offers sent,31362
+Documents returned,21870
+Document return %,69.7
+Files never flagged incomplete %,31.4
+Average days to loan,18.1
+Median days to loan,14.8
+"Average days per loan by stage, no filter",18.1
+"Median days per loan by stage, no filter",14.8
+Average days waiting for customer (upper limit),13.8
+Median days waiting for customer (upper limit),10.2
+Staff hours,20380
+Average staff minutes per application,38.8
+Median staff minutes per application,25.3
+Amount lent EUR m,325.8
