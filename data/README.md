@@ -84,7 +84,7 @@ Read one `<trace>` at a time, because the unpacked file is large. The keys can c
 | offers | 42,995 |
 | process_steps | 1,202,267 |
 
-**7. Run the other SQL files in number order.** They need PostgreSQL 14 or later. File [02_data_checks.sql](../sql/02_data_checks.sql) runs 12 checks on the loaded data. File 03 builds the shared tables that files 04 to 11 use, and runs 5 checks on them. File 11 runs 3 checks on the monthly totals. Every line must read OK. The [SQL guide](../sql/README.md) explains each file.
+**7. Run the other SQL files in number order.** They need PostgreSQL 14 or later. File [02_data_checks.sql](../sql/02_data_checks.sql) runs 12 checks on the loaded data. File 03 builds the shared tables that files 04 to 11 use, and runs 5 checks on them. File 11 runs 3 checks on the monthly totals. Every line must read OK.
 
 No source rows were removed. The finished database is about 250 MB.
 
