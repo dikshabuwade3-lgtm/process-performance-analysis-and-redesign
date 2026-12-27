@@ -85,7 +85,7 @@ The checklist and the contact plan start as two [controlled tests](04_test_and_r
 | [02_findings.md](02_findings.md) | Seven findings, each with its SQL query and the strength of the evidence, and a check against published reports |
 | [03_new_process.md](03_new_process.md) | Changes, contact plan, roles, rules to check, and where AI should and should not be used |
 | [04_test_and_rollout.md](04_test_and_rollout.md) | Two controlled tests, decision rule, rollout plan, KPIs and risks |
-| [sql](sql) | Eleven files: tables, data checks, analysis, Power BI tables and a monthly KPI view. The [SQL guide](sql/README.md) explains the order and the shared rules |
+| | [sql](sql) | Eleven files that run in number order: tables, data checks, analysis, Power BI tables and a monthly KPI view. Each file starts with its purpose |
 | [powerbi](powerbi) | Two-page Power BI report as a Power BI file and as PDF, with its tables, 22 DAX measures and colour theme |
 | [data](data) | Source, credit, steps to load the source file, field list and what each status means |
 | [appendix_business_case.md](appendix_business_case.md) | Extra: a first estimate of the value |
