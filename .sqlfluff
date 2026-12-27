@@ -1,0 +1,20 @@
+# Style rules for the SQL files. Check them with: sqlfluff lint sql
+[sqlfluff]
+dialect = postgres
+max_line_length = 120
+# Not used here: aliases in every part of a UNION (AL03), one column per line in short lists (LT09),
+# table prefixes in queries on one table (RF03), everyday words such as day as column names (RF04),
+# a fixed column order (ST06), ASC written out (AM03)
+exclude_rules = AL03, LT09, RF03, RF04, ST06, AM03
+
+[sqlfluff:layout:type:alias_expression]
+spacing_before = align
+align_within = select_clause
+align_scope = bracketed
+
+[sqlfluff:rules:capitalisation.keywords]
+capitalisation_policy = upper
+
+[sqlfluff:rules:capitalisation.functions]
+extended_capitalisation_policy = upper
+ignore_words = to_days
